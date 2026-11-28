@@ -1,6 +1,6 @@
 context:
   version: "12.2"
-  build_number: 2
+  build_number: 3
 
 recipe:
   name: slang-verilog-packages
@@ -52,6 +52,9 @@ outputs:
       run:
         - fmt >=12.1
         - tomlplusplus >=3.4
+      run_exports:
+        # Slang's C++ ABI changes between minor releases.
+        - ${{ pin_subpackage('slang-verilog', upper_bound='x.x') }}
       ignore_run_exports:
         by_name:
           - libboost
